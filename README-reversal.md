@@ -20,3 +20,8 @@ Open `reversal.html` from the SWING or SCALP tabs. Existing SWING and SCALP indi
 | Confirmed + 4H alignment | 42 | 57.1% | +0.325 |
 
 Two months (2026-10-18 through 2026-12-18) and six correlated coins, with a mostly declining regime. These are historical research results, not future performance guarantees. Funding and slippage excluded. Settings and rules are intentionally kept separate from the legacy SWING/SCALP strategies.
+
+
+## Paper Journal
+
+Open the JOURNAL tab. Four independent forward paper accounts (Early / Confirmed × 10x / 20x), starting $1,000 each. Signals and paper trades persist in IndexedDB, including failed 4H filters and skipped entries. The Reversal and Journal tabs automatically synchronize both strategies. See README-journal.md for assumptions and catch-up limits. The Reversal card remains its original recent-window research snapshot; the Journal is the durable forward comparison.
