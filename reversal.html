@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b0d12;--panel:#131722;--panel2:#191e2b;--text:#f4f6fb;--muted:#a0a9b7;--line:#2a3040;--blue:#70a7ff;--green:#3ddc97;--red:#ff7777;--amber:#f5c15a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:720px;margin:auto;padding:max(14px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom))}
-header{background:var(--bg);padding-bottom:10px}.title-row,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:21px;margin:0;letter-spacing:-.4px}.pill{border:1px solid var(--line);padding:5px 8px;border-radius:7px;letter-spacing:.06em;font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}.sub,.muted{color:var(--muted);font-size:12px;line-height:1.5}.sub{margin-top:4px}.tabs{display:flex;gap:7px;margin:13px 0}.tab{flex:1;text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:800;padding:11px 6px}.tab.on{background:var(--blue);border-color:var(--blue);color:#07111f}.controls{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.config{display:grid;grid-template-columns:1.6fr 1fr;gap:9px}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}.field select{width:100%;font:inherit;font-size:13px;font-weight:600;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 6px}.actions{display:flex;gap:8px;margin-top:10px}button{border:none;border-radius:10px;font-size:13px;font-weight:800;min-height:42px;cursor:pointer;flex:1}button:disabled{opacity:.55;cursor:wait}.scan{background:var(--blue);color:#07111f}.auto{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.status{display:flex;gap:10px;justify-content:space-between;color:var(--muted);font-size:11px;margin:11px 1px 3px}.notice{margin:12px 0;color:var(--muted);font-size:11px;line-height:1.55}.notice b{color:var(--text)}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}.summary{border:1px solid var(--line);background:var(--panel);padding:10px;border-radius:11px;text-align:center}.summary span{display:block;font-size:10px;color:var(--muted)}.summary b{font-size:20px;font-variant-numeric:tabular-nums}
+header{background:var(--bg);padding-bottom:10px}.title-row,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:21px;margin:0;letter-spacing:-.4px}.pill{border:1px solid var(--line);padding:5px 8px;border-radius:7px;letter-spacing:.06em;font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}.sub,.muted{color:var(--muted);font-size:12px;line-height:1.5}.sub{margin-top:4px}.tabs{display:flex;gap:7px;margin:13px 0}.tab{flex:1;min-width:0;text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:800;padding:11px 6px}.tab.on{background:var(--blue);border-color:var(--blue);color:#07111f}.controls{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.config{display:grid;grid-template-columns:1.6fr 1fr;gap:9px}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}.field select{width:100%;font:inherit;font-size:13px;font-weight:600;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 6px}.actions{display:flex;gap:8px;margin-top:10px}button{border:none;border-radius:10px;font-size:13px;font-weight:800;min-height:42px;cursor:pointer;flex:1}button:disabled{opacity:.55;cursor:wait}.scan{background:var(--blue);color:#07111f}.auto{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.status{display:flex;gap:10px;justify-content:space-between;color:var(--muted);font-size:11px;margin:11px 1px 3px}.notice{margin:12px 0;color:var(--muted);font-size:11px;line-height:1.55}.notice b{color:var(--text)}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}.summary{border:1px solid var(--line);background:var(--panel);padding:10px;border-radius:11px;text-align:center}.summary span{display:block;font-size:10px;color:var(--muted)}.summary b{font-size:20px;font-variant-numeric:tabular-nums}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:9px 0;padding:13px;overflow:hidden}.card.active{border-color:#315b50}.card.error{border-color:#71434a}.coin{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:850}.coin-mark{display:grid;place-items:center;width:33px;height:33px;background:var(--panel2);border-radius:10px;color:var(--blue);font-size:12px}.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;line-height:1.2;border-radius:7px;padding:6px 8px;background:var(--panel2)}.long{color:var(--green)}.short{color:var(--red)}.neutral{color:var(--muted)}.ready{color:var(--green)}.watch{color:var(--amber)}.wait{color:var(--blue)}.bad{color:var(--red)}.priceRow{margin-top:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.price{font-size:24px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.priceMeta{font-size:10px;color:var(--muted)}.bias{text-align:right;line-height:1.4;font-size:11px;color:var(--muted)}.detailNote{font-size:12px;line-height:1.45;color:var(--muted);margin-top:9px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.level{background:var(--panel2);border-radius:9px;padding:8px;text-align:left;min-width:0}.level span{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.level b{font-size:12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.closed{color:var(--muted)}details{margin-top:11px;border-top:1px solid var(--line);padding-top:9px}summary{cursor:pointer;color:var(--blue);font-size:12px;font-weight:700;min-height:24px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.fact{border-bottom:1px solid var(--line);padding:6px 0;font-size:11px;min-width:0}.fact span{display:block;color:var(--muted);margin-bottom:3px}.fact b{overflow-wrap:anywhere}.chart{margin-top:10px;width:100%;height:135px;display:block;background:#10131b;border:1px solid var(--line);border-radius:9px}.empty{padding:36px 10px;text-align:center;color:var(--muted);font-size:13px}.rule{padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.65;margin-top:14px}.rule strong{color:var(--text)}.rule summary{color:var(--text)}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:4px}.dot::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:4px}.fail{color:var(--red)}
 @media(max-width:390px){h1{font-size:19px}.price{font-size:21px}.level{padding:7px 5px}.level b{font-size:11px}.field select{font-size:12px}.badge{font-size:10px}.card{padding:11px}}
 </style>
@@ -16,7 +16,7 @@ header{background:var(--bg);padding-bottom:10px}.title-row,.row{display:flex;ali
 <header>
 <div class="title-row"><h1>S/A Scanner · 1H Reversal</h1><span class="pill">PAPER MODE</span></div>
 <div class="sub">Liquidity Sweep · 4H EMA20/50 · USDT 선물</div>
-<nav class="tabs" aria-label="Scanner mode"><a class="tab" href="./">SWING</a><a class="tab" href="./scalp-v3.html">SCALP</a><a class="tab on" href="./reversal.html" aria-current="page">REVERSAL</a></nav>
+<nav class="tabs" aria-label="Scanner mode"><a class="tab" href="./">SWING</a><a class="tab" href="./scalp-v3.html">SCALP</a><a class="tab on" href="./reversal.html" aria-current="page">REVERSAL</a><a class="tab" href="./reversal-journal.html">JOURNAL</a></nav>
 <section class="controls" aria-label="Reversal 설정">
 <div class="config"><div class="field"><label for="mode">진입 조건</label><select id="mode"><option value="early">Early · Sweep 마감</option><option value="confirmed">Confirmed · 3봉 확인</option></select></div>
 <div class="field"><label for="cooldown">손절 후 Cooldown</label><select id="cooldown"><option value="0">OFF</option><option value="6">6시간</option><option value="12">12시간</option></select></div></div>
@@ -24,6 +24,7 @@ header{background:var(--bg);padding-bottom:10px}.title-row,.row{display:flex;ali
 <div class="status"><span id="status" role="status">Bitget 연결 대기</span><span id="updated">—</span></div>
 </section>
 <p class="notice">1H·4H <b>마감봉만</b> 신호에 사용. 가상 진입은 신호 다음 1H 시가로 고정되고, 이후 가격이 움직여도 손절·목표가는 변경되지 않습니다.</p>
+<p class="notice" id="journalStatus" role="status">Journal 로컬 저장소 연결 중…</p>
 </header>
 <div class="results" aria-label="스캔 요약"><div class="summary"><span>신규 조건</span><b id="freshCount">—</b></div><div class="summary"><span>가상 추적 중</span><b id="openCount">—</b></div><div class="summary"><span>대기 / 필터</span><b id="watchCount">—</b></div></div>
 <main id="list" aria-live="polite"><div class="empty">Scanner를 시작합니다…</div></main>
@@ -36,6 +37,8 @@ header{background:var(--bg);padding-bottom:10px}.title-row,.row{display:flex;ali
 </details>
 </div>
 <script src="./reversal-engine.js"></script>
+<script src="./journal-engine.js"></script>
+<script src="./journal-sync.js"></script>
 <script>
 'use strict';
 const E=ReversalEngine,H=E.H,SYMS=['BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT','PEPEUSDT','XLMUSDT'],$=id=>document.getElementById(id);
@@ -165,6 +168,13 @@ async function scan(){
   }
   cache=result;lastScan=Date.now();render();
   const ok=result.filter(x=>!x.error).length;$('status').textContent=ok===6?'Bitget connected · 6/6':ok+' / 6 연결 · 오류 확인';$('updated').textContent=fmtTime(lastScan);
+  try{
+    await JournalStorage.state(); // initialize forward journal even if a coin is temporarily unavailable
+    const jr=await JournalStorage.sync(result,msg=>{$('journalStatus').textContent='Journal · '+msg});
+    const ns=Object.keys(jr.state.signals).length,nt=Object.keys(jr.state.trades).length;
+    $('journalStatus').textContent='Journal 저장됨 · 누적 신호 '+ns+'건 · 가상 거래 '+nt+'건 · 두 전략 자동 추적';
+  }catch(e){$('journalStatus').textContent='Journal 동기화 보류: '+e.message;}
+
  }catch(e){$('status').textContent='스캔 오류: '+e.message;$('list').textContent='데이터를 표시하지 않습니다. 다시 스캔해 주세요.';}
  finally{busy=false;$('scan').disabled=false;}
 }
@@ -175,3 +185,4 @@ window.addEventListener('resize',()=>document.querySelectorAll('details[open] ca
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 setInterval(()=>{if(auto)scan()},60000);scan();
 </script></body></html>
+
