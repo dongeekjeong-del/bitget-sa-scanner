@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Bitget S/A Scanner · 1H Reversal</title><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#131722;--panel2:#191e2b;--text:#f4f6fb;--muted:#a0a9b7;--line:#2a3040;--blue:#70a7ff;--green:#3ddc97;--red:#ff7777;--amber:#f5c15a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:720px;margin:auto;padding:max(14px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom))}
+header{background:var(--bg);padding-bottom:10px}.title-row,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:21px;margin:0;letter-spacing:-.4px}.pill{border:1px solid var(--line);padding:5px 8px;border-radius:7px;letter-spacing:.06em;font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}.sub,.muted{color:var(--muted);font-size:12px;line-height:1.5}.sub{margin-top:4px}.tabs{display:flex;gap:7px;margin:13px 0}.tab{flex:1;text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:800;padding:11px 6px}.tab.on{background:var(--blue);border-color:var(--blue);color:#07111f}.controls{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.config{display:grid;grid-template-columns:1.6fr 1fr;gap:9px}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}.field select{width:100%;font:inherit;font-size:13px;font-weight:600;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 6px}.actions{display:flex;gap:8px;margin-top:10px}button{border:none;border-radius:10px;font-size:13px;font-weight:800;min-height:42px;cursor:pointer;flex:1}button:disabled{opacity:.55;cursor:wait}.scan{background:var(--blue);color:#07111f}.auto{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.status{display:flex;gap:10px;justify-content:space-between;color:var(--muted);font-size:11px;margin:11px 1px 3px}.notice{margin:12px 0;color:var(--muted);font-size:11px;line-height:1.55}.notice b{color:var(--text)}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}.summary{border:1px solid var(--line);background:var(--panel);padding:10px;border-radius:11px;text-align:center}.summary span{display:block;font-size:10px;color:var(--muted)}.summary b{font-size:20px;font-variant-numeric:tabular-nums}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:9px 0;padding:13px;overflow:hidden}.card.active{border-color:#315b50}.card.error{border-color:#71434a}.coin{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:850}.coin-mark{display:grid;place-items:center;width:33px;height:33px;background:var(--panel2);border-radius:10px;color:var(--blue);font-size:12px}.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;line-height:1.2;border-radius:7px;padding:6px 8px;background:var(--panel2)}.long{color:var(--green)}.short{color:var(--red)}.neutral{color:var(--muted)}.ready{color:var(--green)}.watch{color:var(--amber)}.wait{color:var(--blue)}.bad{color:var(--red)}.priceRow{margin-top:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.price{font-size:24px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.priceMeta{font-size:10px;color:var(--muted)}.bias{text-align:right;line-height:1.4;font-size:11px;color:var(--muted)}.detailNote{font-size:12px;line-height:1.45;color:var(--muted);margin-top:9px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.level{background:var(--panel2);border-radius:9px;padding:8px;text-align:left;min-width:0}.level span{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.level b{font-size:12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.closed{color:var(--muted)}details{margin-top:11px;border-top:1px solid var(--line);padding-top:9px}summary{cursor:pointer;color:var(--blue);font-size:12px;font-weight:700;min-height:24px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.fact{border-bottom:1px solid var(--line);padding:6px 0;font-size:11px;min-width:0}.fact span{display:block;color:var(--muted);margin-bottom:3px}.fact b{overflow-wrap:anywhere}.chart{margin-top:10px;width:100%;height:135px;display:block;background:#10131b;border:1px solid var(--line);border-radius:9px}.empty{padding:36px 10px;text-align:center;color:var(--muted);font-size:13px}.rule{padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.65;margin-top:14px}.rule strong{color:var(--text)}.rule summary{color:var(--text)}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:4px}.dot::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:4px}.fail{color:var(--red)}
+@media(max-width:390px){h1{font-size:19px}.price{font-size:21px}.level{padding:7px 5px}.level b{font-size:11px}.field select{font-size:12px}.badge{font-size:10px}.card{padding:11px}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<div class="title-row"><h1>S/A Scanner · 1H Reversal</h1><span class="pill">PAPER MODE</span></div>
+<div class="sub">Liquidity Sweep · 4H EMA20/50 · USDT 선물</div>
+<nav class="tabs" aria-label="Scanner mode"><a class="tab" href="./">SWING</a><a class="tab" href="./scalp-v3.html">SCALP</a><a class="tab on" href="./reversal.html" aria-current="page">REVERSAL</a></nav>
+<section class="controls" aria-label="Reversal 설정">
+<div class="config"><div class="field"><label for="mode">진입 조건</label><select id="mode"><option value="early">Early · Sweep 마감</option><option value="confirmed">Confirmed · 3봉 확인</option></select></div>
+<div class="field"><label for="cooldown">손절 후 Cooldown</label><select id="cooldown"><option value="0">OFF</option><option value="6">6시간</option><option value="12">12시간</option></select></div></div>
+<div class="actions"><button class="scan" id="scan">SCAN NOW</button><button class="auto" id="auto" aria-pressed="true">AUTO: ON</button></div>
+<div class="status"><span id="status" role="status">Bitget 연결 대기</span><span id="updated">—</span></div>
+</section>
+<p class="notice">1H·4H <b>마감봉만</b> 신호에 사용. 가상 진입은 신호 다음 1H 시가로 고정되고, 이후 가격이 움직여도 손절·목표가는 변경되지 않습니다.</p>
+</header>
+<div class="results" aria-label="스캔 요약"><div class="summary"><span>신규 조건</span><b id="freshCount">—</b></div><div class="summary"><span>가상 추적 중</span><b id="openCount">—</b></div><div class="summary"><span>대기 / 필터</span><b id="watchCount">—</b></div></div>
+<main id="list" aria-live="polite"><div class="empty">Scanner를 시작합니다…</div></main>
+<details class="rule"><summary>조건 및 백테스트 참고사항</summary>
+<p><strong>Early:</strong> 이전 12봉 중 반대 방향 EMA20/50 정렬이 6봉 이상이고, 직전 12봉 고점/저점 돌파 실패 및 종가 위치 60/40% 확인. 신호 시점의 마감 4H 방향이 동일한 경우만 가상 거래.</p>
+<p><strong>Confirmed:</strong> Sweep 이후 최대 3개 마감봉 안에 Sweep 반대쪽 가격을 종가로 돌파하고 MACD 히스토그램이 진입 방향으로 개선. 확인 시점 4H 방향 일치.</p>
+<p><strong>가상 손익:</strong> 다음 1H 시가, SL 1.5×ATR(14), TP 1.5R, 24시간 보유 제한. 같은 봉에서 SL·TP가 모두 닿으면 SL 우선, 왕복 0.12% 가정. 펀딩·슬리피지 제외. 구조 RR은 과거 확정 스윙 레벨 기준의 참고값이며 고정 TP의 1.5R과 별개입니다.</p>
+<p><strong>참고:</strong> 2026.10.18~12.18 6종목 백테스트에서 Early 67건 / 58.2% / +0.359R, Confirmed 42건 / 57.1% / +0.325R. 하락장 중심의 제한된 표본으로 미래 수익을 보장하지 않습니다. Cooldown은 선택적 연구 설정입니다. Retest는 별도 진입 성과 검증이 아닌 관찰 표시입니다.</p>
+<p>최근 데이터에서 동일 규칙을 재생성한 가상 상태이며 실거래 주문·체결·알림이 아닙니다. 설정 변경 시 가상 기록도 재계산됩니다. 시각은 미국 동부시간(ET).</p>
+</details>
+</div>
+<script src="./reversal-engine.js"></script>
+<script>
+'use strict';
+const E=ReversalEngine,H=E.H,SYMS=['BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT','PEPEUSDT','XLMUSDT'],$=id=>document.getElementById(id);
+const API='https://api.bitget.com/api/v2/mix/market/candles';
+const fmtTime=ms=>Number.isFinite(ms)?new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms))+' ET':'—';
+function price(n){if(!Number.isFinite(n))return '—';return n>=1000?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):n>=1?n.toFixed(4):n>=.01?n.toFixed(5):n.toFixed(9)}
+const rr=n=>Number.isFinite(n)?n.toFixed(2)+'R':'—';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls=d=>d===1?'long':d===-1?'short':'neutral';
+const fmtDir=d=>E.dirText(d);
+const f=(k,v)=>'<div class="fact"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>';
+const level=(k,v,color='')=>'<div class="level"><span>'+k+'</span><b class="'+color+'">'+esc(v)+'</b></div>';
+let busy=false,auto=true,cache=[],charts={},lastScan=null;
+function getSetting(k,def){try{return localStorage.getItem('reversal.'+k)??def}catch{return def}}
+function setSetting(k,v){try{localStorage.setItem('reversal.'+k,v)}catch{}}
+$('mode').value=getSetting('mode','early');if(!$('mode').value)$('mode').value='early';
+$('cooldown').value=getSetting('cooldown','0');if(!$('cooldown').value)$('cooldown').value='0';
+async function loadCandles(symbol,tf){
+ const step=tf==='1H'?H:4*H,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const u=API+'?'+new URLSearchParams({symbol,productType:'USDT-FUTURES',granularity:tf,limit:'500'});
+  const response=await fetch(u,{cache:'no-store',signal:controller.signal}),j=await response.json();
+  if(!response.ok||j.code!=='00000')throw Error(j.msg||'HTTP '+response.status);
+  if(!Number.isFinite(+j.requestTime)||+j.requestTime<=0)throw Error('서버 시각 확인 실패');
+  return {bars:E.parseBars(j.data,step,350),server:+j.requestTime,step};
+ }finally{clearTimeout(timer)}
+}
+async function fetchSymbol(sym){
+ const [a,b]=await Promise.all([loadCandles(sym,'1H'),loadCandles(sym,'4H')]);
+ // Small publication grace after a UTC candle boundary.
+ const now=Math.min(a.server,b.server)-2000,one=E.closedBars(a.bars,H,now),four=E.closedBars(b.bars,4*H,now);
+ if(one.length<350||four.length<350)throw Error('마감봉 데이터 부족');
+ if(one.at(-1).ts+H<Math.floor(now/H)*H||four.at(-1).ts+4*H<Math.floor(now/(4*H))*4*H)throw Error('최신 마감봉 누락');
+ if(Math.abs(Date.now()-now)>10*60*1000)throw Error('API 시각 지연: 새로고침 필요');
+ const live=a.bars.find(x=>x.ts===one.at(-1).ts+H&&x.ts<=now)||null;
+ return {sym,one,four,now,live,price:live?.close??one.at(-1).close};
+}
+function view(d){
+ if(d.error)return {...d,rank:0,state:'API ERROR',tone:'bad'};
+ const {one,four,now,live}=d,mode=$('mode').value,cooldown=+$('cooldown').value,rec=E.run(one,four,{mode,cooldown,liveBar:live});
+ const latest=one.at(-1),latestClose=latest.ts+H,bias=rec.bias.at(-1);
+ const raw=rec.raw.slice(-3).filter(Boolean).at(-1)||null;
+ const t=rec.active||rec.pending||null;
+ const recentClosed=!t&&rec.last&&latestClose-rec.last.exitTime<=3*H&&(!raw||raw.time<=rec.last.exitTime)?rec.last:null;
+ const anchor=t||raw||null,confirmation=anchor?E.confirmationState(one,rec,anchor):null;
+ let state='NO SETUP',tone='neutral',rank=1,note='현재 마감된 1H에서 진입 가능한 Sweep 조건이 없습니다.',fresh=false;
+ if(rec.active){
+  const x=rec.active,just=latestClose===x.time,near=Math.abs(d.price-x.entry)<=.25*x.atr;
+  const stopTouched=live&&(x.dir===1?live.low<=x.stop:live.high>=x.stop);
+  const targetTouched=live&&(x.dir===1?live.high>=x.target:live.low<=x.target);
+  fresh=just&&near&&!stopTouched&&!targetTouched;
+  state=stopTouched||targetTouched?'LIVE LEVEL TOUCHED':fresh?(x.kind==='early'?'EARLY ENTRY':'CONFIRMED ENTRY'):just?'PRICE MOVED':'PAPER TRACKING';
+  rank=fresh?7:6;tone=fresh?'ready':just?'watch':'wait';
+  note=stopTouched||targetTouched?'진행 중인 봉에서 가격 레벨 터치. 마감 후 가상 결과 확정.':fresh?'새 마감 신호 · 가상 진입가 고정.':just?'가격이 진입 기준에서 벗어났습니다. 추격 진입 신호가 아닙니다.':'과거 신호 가상 추적 중 · 신규 진입 신호 아님.';
+ }else if(rec.pending){
+  state='ENTRY PENDING';tone='watch';rank=5;note='조건 충족 · 다음 1H 시가 수신 전에는 진입 가격을 계산하지 않습니다.';
+ }else if(rec.cooldownUntil>latestClose){
+  state='COOLDOWN';tone='watch';rank=4;note='손절 후 재진입 제한 중 · '+fmtTime(rec.cooldownUntil)+'까지.';
+ }else if(recentClosed){
+  state=recentClosed.status==='TARGET'?'TARGET HIT':recentClosed.status==='STOP'?'STOP HIT':'TIMEOUT';tone=recentClosed.status==='TARGET'?'ready':recentClosed.status==='STOP'?'bad':'neutral';rank=2;note='가상 거래 종료 · '+rr(recentClosed.netR)+' (비용 가정 반영). 신규 진입 신호가 아닙니다.';
+ }else if(raw){
+  if(confirmation?.invalid){state='INVALID';tone='bad';note='Sweep 극단값 재이탈 · 미확인 셋업 무효.';}
+  else if(!raw.aligned){state='4H FILTER';tone='watch';note='1H Sweep 감지 · 신호 시점 4H 방향 불일치.';}
+  else if(mode==='confirmed'&&confirmation?.confirmation===null&&!confirmation?.expired){state='REVERSAL WATCH';tone='watch';note='Sweep 감지 · 이후 3개 1H봉의 확인 조건 대기.';}
+  else if(confirmation?.expired&&mode==='confirmed'){state='EXPIRED';tone='neutral';note='3봉 내 방향 전환 확인 실패.';}
+  else{state='WATCH';tone='wait';note='최근 Sweep 관찰 · 신규 가상 진입 조건 없음.';}
+  rank=state==='INVALID'?2:3;
+ }
+ return {...d,rec,bias,latestClose,t,anchor,confirmation,state,tone,rank,note,fresh,recentClosed,dir:anchor?.dir||recentClosed?.dir||0};
+}
+function renderCard(x){
+ const coin=x.sym.replace('USDT','');
+ if(x.error)return '<article class="card error"><div class="row"><div class="coin"><span class="coin-mark">'+coin+'</span>'+coin+'USDT</div><span class="badge bad">API ERROR</span></div><p class="detailNote">'+esc(x.error)+'</p><p class="muted">이 종목의 신호 및 진입가 표시를 보류했습니다.</p></article>';
+ const t=x.t,trade=x.rec.active,anchor=x.anchor,last=x.rec.last,cf=x.confirmation;
+ let cells=trade?level('PAPER ENTRY',price(trade.entry))+level('STOP · 1.5 ATR',price(trade.stop),'short')+level('TP · 1.5R',price(trade.target),'long'):'';
+ if(!trade&&x.recentClosed)cells=level('LAST PAPER ENTRY',price(x.recentClosed.entry))+level('LAST STOP',price(x.recentClosed.stop),'short')+level('LAST TARGET',price(x.recentClosed.target),'long');
+ else if(!trade&&anchor)cells=level('SWEEP LEVEL',price(anchor.level))+level('EXTREME',price(anchor.extreme))+level('CONFIRM LEVEL',price(anchor.trigger));
+ const facts=[];
+ if(anchor){
+  facts.push(f('Sweep 마감',fmtTime(x.one[anchor.rawIndex].ts+H)),f('Sweep 당시 4H',fmtDir(x.rec.bias[anchor.rawIndex])),f('직전 반대 추세',anchor.priorOpposite+'/12봉'),f('종가 위치',(anchor.closePosition*100).toFixed(0)+'%'),f('확인 상태',cf?.confirmation!==null&&cf?.confirmation!==undefined?'CONFIRMED '+fmtTime(x.one[cf.confirmation].ts+H):cf?.invalid?'INVALID':cf?.expired?'EXPIRED':'PENDING'),f('리테스트 관찰',cf?.retest?'YES · 진입조건 아님':'—'));
+ }
+ if(trade){
+  facts.push(f('진입 시각',fmtTime(trade.entryTime)),f('신호 시점 4H',fmtDir(trade.bias)),f('가상 만료',fmtTime(trade.entryTime+24*H)),f('신호 ATR',price(trade.atr)),f('구조 목표',trade.structure?price(trade.structure.level):'확정 레벨 없음'),f('구조 RR',trade.structure?rr(trade.structure.rr):'계산 불가'));
+ }
+ if(last){facts.push(f('직전 가상 거래',last.status+' · '+fmtDir(last.dir)),f('직전 순손익',rr(last.netR)+' · '+fmtTime(last.exitTime)));}
+ facts.push(f('1H 마감',fmtTime(x.latestClose)),f('신호 데이터',x.one.length+' / '+x.four.length+' 마감봉'));
+ const key=x.sym;charts[key]=x;
+ return '<article class="card '+(trade?'active':'')+'" data-symbol="'+key+'"><div class="row"><div class="coin"><span class="coin-mark">'+coin+'</span>'+coin+'USDT</div><span class="badge '+x.tone+'">'+x.state+'</span></div><div class="priceRow"><div><div class="priceMeta">'+(x.live?'최근 가격 (진행봉)':'최근 마감가')+'</div><div class="price">'+price(x.price)+'</div></div><div class="bias"><span class="badge '+cls(x.dir)+'">'+(x.dir?fmtDir(x.dir):'NO DIRECTION')+'</span><div>4H <b class="'+cls(x.bias)+'">'+fmtDir(x.bias)+'</b></div></div></div><div class="detailNote">'+esc(x.note)+'</div>'+(cells?'<div class="levels">'+cells+'</div>':'')+'<details><summary>캔들 · 신호 상세</summary><canvas class="chart" data-chart="'+key+'" aria-label="'+coin+' 최근 28개 완성 1시간봉 차트"></canvas><div class="legend"><span class="dot long">상승</span><span class="dot short">하락</span><span class="dot" style="color:var(--blue)">Sweep 레벨</span>'+(trade?'<span>점선: Entry / SL / TP</span>':'')+'</div><div class="facts">'+facts.join('')+'</div></details></article>';
+}
+function render(){
+ const opened=new Set([...document.querySelectorAll('.card details[open]')].map(n=>n.closest('[data-symbol]')?.dataset.symbol));
+ const result=cache.map(view).sort((a,b)=>b.rank-a.rank||SYMS.indexOf(a.sym)-SYMS.indexOf(b.sym));
+ charts={};$('list').innerHTML=result.map(renderCard).join('');
+ $('freshCount').textContent=result.filter(x=>x.fresh).length;$('openCount').textContent=result.filter(x=>x.rec?.active).length;$('watchCount').textContent=result.filter(x=>!x.rec?.active&&!x.error&&!x.recentClosed&&x.state!=='NO SETUP').length;
+ document.querySelectorAll('.card details').forEach(n=>{if(opened.has(n.closest('[data-symbol]')?.dataset.symbol))n.open=true;n.addEventListener('toggle',()=>{if(n.open)drawChart(n.querySelector('canvas'));});if(n.open)drawChart(n.querySelector('canvas'));});
+}
+function drawChart(canvas){
+ if(!canvas)return;
+ const x=charts[canvas.dataset.chart];if(!x)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ const dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ const bars=x.one.slice(-28),t=x.rec.active,anchor=x.anchor,prices=bars.flatMap(b=>[b.low,b.high]);
+ if(t)prices.push(t.entry,t.stop,t.target);
+ if(anchor)prices.push(anchor.level);
+ let lo=Math.min(...prices),hi=Math.max(...prices),pad=(hi-lo||lo*.01)*.08;lo-=pad;hi+=pad;
+ const y=p=>8+(hi-p)/(hi-lo)*(h-21),left=7,right=46,cw=(w-left-right)/bars.length;
+ const line=(v,color,txt)=>{if(!Number.isFinite(v))return;ctx.strokeStyle=color;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(w-right,y(v));ctx.stroke();ctx.setLineDash([]);ctx.font='9px sans-serif';ctx.fillStyle=color;ctx.fillText(txt,w-right+3,y(v)+3)};
+ ctx.strokeStyle='#242a37';for(let i=0;i<4;i++){let gy=8+i*(h-21)/3;ctx.beginPath();ctx.moveTo(left,gy);ctx.lineTo(w-right,gy);ctx.stroke();}
+ if(anchor)line(anchor.level,'#70a7ff','SWEEP');
+ if(t){line(t.entry,'#a0a9b7','ENTRY');line(t.stop,'#ff7777','SL');line(t.target,'#3ddc97','TP');}
+ bars.forEach((b,i)=>{
+  const cx=left+(i+.5)*cw,color=b.close>=b.open?'#3ddc97':'#ff7777';
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,y(b.high));ctx.lineTo(cx,y(b.low));ctx.stroke();
+  ctx.fillRect(cx-Math.max(1,cw*.31),Math.min(y(b.open),y(b.close)),Math.max(2,cw*.62),Math.max(1,Math.abs(y(b.open)-y(b.close))));
+  if(anchor&&b.ts+H===x.one[anchor.rawIndex].ts+H){ctx.fillStyle='#70a7ff';ctx.beginPath();ctx.arc(cx,h-6,3,0,Math.PI*2);ctx.fill();}
+ });
+}
+async function scan(){
+ if(busy)return;busy=true;$('scan').disabled=true;$('status').textContent='6종목 1H/4H 조회 중…';
+ try{
+  // 12 public API requests, in batches of 2 symbols to stay below the rate limit.
+  const result=[];
+  for(let i=0;i<SYMS.length;i+=2){
+   const group=SYMS.slice(i,i+2);
+   result.push(...await Promise.all(group.map(sym=>fetchSymbol(sym).catch(e=>({sym,error:e.name==='AbortError'?'요청 시간 초과':e.message})))));
+  }
+  cache=result;lastScan=Date.now();render();
+  const ok=result.filter(x=>!x.error).length;$('status').textContent=ok===6?'Bitget connected · 6/6':ok+' / 6 연결 · 오류 확인';$('updated').textContent=fmtTime(lastScan);
+ }catch(e){$('status').textContent='스캔 오류: '+e.message;$('list').textContent='데이터를 표시하지 않습니다. 다시 스캔해 주세요.';}
+ finally{busy=false;$('scan').disabled=false;}
+}
+$('scan').addEventListener('click',scan);
+$('auto').addEventListener('click',()=>{auto=!auto;$('auto').textContent='AUTO: '+(auto?'ON':'OFF');$('auto').setAttribute('aria-pressed',String(auto));});
+for(const k of ['mode','cooldown'])$(k).addEventListener('change',()=>{setSetting(k,$(k).value);if(cache.length)render()});
+window.addEventListener('resize',()=>document.querySelectorAll('details[open] canvas').forEach(drawChart));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+setInterval(()=>{if(auto)scan()},60000);scan();
+</script></body></html>
