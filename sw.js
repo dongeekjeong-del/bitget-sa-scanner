@@ -1,5 +1,5 @@
-const CACHE='sa-scanner-journal-20261218-v2';
-const ASSETS=['./','./index.html','./scalp.html','./scalp-v3.html','./reversal.html','./reversal-engine.js','./reversal-journal.html','./journal-engine.js','./journal-sync.js','./manifest.webmanifest'];
+const CACHE='sa-scanner-mtf-20261218-v1';
+const ASSETS=['./','./index.html','./scalp.html','./scalp-v3.html','./reversal.html','./reversal-engine.js','./reversal-journal.html','./journal-engine.js','./journal-sync.js','./mtf.html','./mtf-engine.js','./mtf-sync.js','./mtf-ui.js','./manifest.webmanifest'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('sa-scanner-')&&k!==CACHE).map(k=>caches.delete(k))))])));
 self.addEventListener('fetch',event=>{
