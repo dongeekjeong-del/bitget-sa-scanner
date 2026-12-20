@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),J=require('./style-engine.js'),E=require('./reversal-engine.js');
+const html=fs.readFileSync(__dirname+'/style.html','utf8'),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
+const nodes=Object.fromEntries(ids.map(id=>[id,{value:id==='mode'?'all':'',innerHTML:'',textContent:'',disabled:false,setAttribute(){}}]));
+const now=Date.parse('2026-12-18T14:05:10Z');
+const clock=class extends Date{static now(){return now;}};
+const timers=[];
+const mocked={...J,run(five){const time=five.at(-1).ts+J.M,plan={trigger:100,e1:100,e2:99.7,e3:99.4,stop:99,atr:2,risk:1,targets:[101.5,102.5,103.5]};return {frames:[{time,price:100,d1:1,d4:1,trend:{status:'TRIGGERED',dir:1,reason:'confirmed',plan},reversal:{status:'PASS',dir:0,reason:'none'}}],signals:[]};}};
+let fail=false;
+const fetch=async url=>{const q=new URL(url).searchParams,tf=q.get('granularity'),step=tf==='5m'?J.M:tf==='1H'?J.H:4*J.H;const end=Math.floor((now-2000)/step)*step;if(fail&&q.get('symbol')==='BTCUSDT')throw Error('test error');const data=Array.from({length:500},(_,i)=>[end-(499-i)*step,100,101,99,100,100]);return {ok:true,json:async()=>({code:'00000',requestTime:now,data})};};
+const sandbox={ReversalEngine:E,StyleEngine:mocked,document:{getElementById(id){assert(nodes[id],id);return nodes[id];}},Date:clock,fetch,URLSearchParams,AbortController,setTimeout,clearTimeout,setInterval:fn=>timers.push(fn),navigator:{},Intl,console};
+vm.createContext(sandbox);vm.runInContext(fs.readFileSync(__dirname+'/style-ui.js','utf8'),sandbox);
+(async()=>{await new Promise(r=>setImmediate(r));assert.match(nodes.status.textContent,/6종목/);assert.equal((nodes.list.innerHTML.match(/class="card"/g)||[]).length,12);assert.match(nodes.list.innerHTML,/TRIGGERED/);assert.match(nodes.list.innerHTML,/ENTRY 1/);nodes.mode.value='trend';nodes.mode.onchange();assert.equal((nodes.list.innerHTML.match(/class="card"/g)||[]).length,6);nodes.auto.onclick();assert.equal(nodes.auto.textContent,'AUTO: OFF');fail=true;await nodes.scan.onclick();assert.match(nodes.list.innerHTML,/DATA ERROR/);assert.equal((nodes.list.innerHTML.match(/TRIGGERED/g)||[]).length,5);console.log('STYLE UI checks OK: filter, entry levels, auto toggle, failed-symbol invalidation');})();
