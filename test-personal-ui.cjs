@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),J=require('./personal-engine.js');
+const html=fs.readFileSync(__dirname+'/personal.html','utf8'),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
+const nodes=Object.fromEntries(ids.map(id=>[id,{value:id==='mode'?'all':'',innerHTML:'',textContent:'',disabled:false,setAttribute(){}}]));
+const now=Date.parse('2026-12-18T14:05:10Z'),time=Math.floor(now/J.M)*J.M,Clock=class extends Date{static now(){return now;}};
+const saved=J.create(now-J.M),s={time,dir:1,close:100,ema:100,nearAtr:1,plan:{trigger:100,e1:100,e2:99.85,e3:99.7,stop:99.5,risk:.5,atr:1}};
+const snapshot=sym=>({sym,now,live:{ts:time,open:100,close:100},latest:{time,price:100,dir:1,ema:100,atr:1,dist:0,rsi:60,volume:.9,checks:{trend:true,macd4:true,macd1:true,rsi:true,volume:true,near:true,setup:true,cross:true},status:'TRIGGERED',candidate:s}});
+for(const sym of J.SYMBOLS)for(const m of J.CONFIGS)saved.coins[sym].cohorts[m].pending=s;
+let fail=false,downloaded=[];
+const Store={state:async()=>saved,sync:async()=>{if(fail)throw Error('test failure');return {saved,snapshots:J.SYMBOLS.map(snapshot)};}};
+const ctx={PersonalEngine:J,PersonalStorage:Store,document:{getElementById:id=>{assert(nodes[id],id);return nodes[id];},createElement:()=>({click(){downloaded.push(this.download);}})},Date:Clock,Intl,console,setInterval(){},setTimeout:fn=>fn(),navigator:{},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},Blob};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/personal-ui.js','utf8'),ctx);
+(async()=>{await new Promise(r=>setImmediate(r));assert.match(nodes.status.textContent,/6종목/);assert.equal((nodes.list.innerHTML.match(/class="card"/g)||[]).length,6);assert.match(nodes.list.innerHTML,/TRIGGERED/);assert.match(nodes.list.innerHTML,/가상 다음 시가/);assert.match(nodes.metrics.innerHTML,/6× 필터/);nodes.mode.value='8';nodes.mode.onchange();assert.doesNotMatch(nodes.list.innerHTML,/<b>6×/);nodes.csv.onclick();nodes.json.onclick();assert.deepEqual(downloaded,['personal-paper.csv','personal-paper.json']);nodes.auto.onclick();assert.equal(nodes.auto.textContent,'AUTO: OFF');fail=true;await nodes.scan.onclick();assert.match(nodes.status.textContent,/기록 보류/);assert.doesNotMatch(nodes.list.innerHTML,/TRIGGERED/);console.log('PASS PERSONAL UI: 6 cards, independent filter, signal levels, exports, stale signal removal');})().catch(e=>{console.error(e);process.exitCode=1;});
